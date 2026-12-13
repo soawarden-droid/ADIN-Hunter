@@ -188,12 +188,12 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 <div class="wrap">
 <header class="hero">
  <div>
-  <div class="eyebrow"><span class="dot"></span>Live intelligence · Day 5 of 30</div>
+  <div class="eyebrow"><span class="dot"></span>Live intelligence · Day 10 of 30</div>
   <h1>Paste target.<span class="thin">Map the</span><span class="red">weak doors.</span></h1>
   <p class="lede">One personal system for the whole hunt: <b>map</b> the surface, <b>flag</b> weak points and blind spots, <b>reproduce</b> with exact steps and traffic, then forge a report a triager can verify in two minutes.</p>
   <div class="hero-stats">
    <div class="hstat"><div class="n">30<em> days</em></div><div class="t">Weapons roadmap</div></div>
-   <div class="hstat"><div class="n">67<em>/67</em></div><div class="t">Engine tests</div></div>
+   <div class="hstat"><div class="n">196<em>/196</em></div><div class="t">Engine tests</div></div>
    <div class="hstat"><div class="n">100<em>×</em></div><div class="t">Daily build power</div></div>
   </div>
  </div>
@@ -347,6 +347,24 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
  </div>
 </section>
 
+<!-- DAYS 6-10 -->
+<section id="day610">
+ <div class="sec-head reveal"><div><div class="eyebrow">06D · Days 6–10 weapons · LIVE</div><h2>JS secrets · CVE · Payment · APK · Report forge</h2></div>
+ <p>Redacted secret candidates, fingerprint→possible-CVE (never claimed exploitable), checkout trust doors, APK manifest/deeplink intake, Bugcrowd-ready five-part reports with CVSS. Lab proof: 10 secret candidates, Apache 2.4.49 → 3 possible CVEs, client amount/status flagged, debuggable APK risk 100, report quality 90/100.</p></div>
+ <div class="panel reveal"><h3 style="margin:0 0 6px">Day 6 — JS secrets · Day 7 — CVE matcher · Day 8 — Payment doors</h3>
+ <p style="color:var(--dim);font-size:13px">Uses target + authorized/lab toggles. Secrets always redacted; CVE = POSSIBLE only; no payment ever submitted.</p>
+ <div class="btnrow"><button class="smallbtn" id="run-secrets">🔑 JS secrets</button><button class="smallbtn" id="run-cve">🧬 CVE match</button><button class="smallbtn" id="run-payment">💳 Payment doors</button></div>
+ <div id="d678-out" class="mono" style="font-size:12.5px;line-height:1.9;margin-top:14px;white-space:pre-wrap">Lab proof loaded in roadmap. Run against own lab target for real output.</div></div>
+ <div class="panel reveal" style="margin-top:16px"><h3 style="margin:0 0 6px">Day 9 — APK intake</h3>
+ <p style="color:var(--dim);font-size:13px">Choose your own APK (≤30MB). Manifest, exported components, deeplinks, permissions, NSC, signing, embedded URLs/secrets redacted. Nothing executed.</p>
+ <input type="file" id="apk-file" accept=".apk" style="color:var(--ink)"><div class="btnrow" style="margin-top:10px"><button class="smallbtn" id="run-apk">📱 Analyze APK</button></div>
+ <div id="apk-out" class="mono" style="font-size:12.5px;line-height:1.9;margin-top:14px;white-space:pre-wrap">Lab APK: com.lab.hunter, exported deeplink labapp://open, debuggable + cleartext.</div></div>
+ <div class="panel reveal" style="margin-top:16px"><h3 style="margin:0 0 6px">Day 10 — Report forge</h3>
+ <p style="color:var(--dim);font-size:13px">Forges current selected finding into five-part Bugcrowd report + CVSS + quality score. Secrets redacted.</p>
+ <div class="btnrow"><button class="smallbtn" id="run-forge">⚒ Forge report</button></div>
+ <div id="forge-out" class="mono" style="font-size:12.5px;line-height:1.9;margin-top:14px;white-space:pre-wrap">Quality blockers shown honestly — missing steps/traffic = not ready.</div></div>
+</section>
+
 <!-- ROADMAP -->
 <section id="roadmap">
  <div class="sec-head reveal"><div><div class="eyebrow">07 · Weapons roadmap</div><h2>One big weapon, every day</h2></div>
@@ -391,16 +409,7 @@ const DEMO={target:"https://demo.example",final_url:"https://demo.example/",stat
   "File-upload type checks on profile avatar"],
  report_draft:"# ADIN Hunter report — https://demo.example (SAMPLE)\n\n## Goal\nShow the weak door with proof a triager can repeat.\n\n## Tools\nBrowser + proxy (traffic capture), two own test accounts.\n\n## Steps\n1. Log in as account A. Open /api/users/123 — note the data.\n2. Log in as account B. Request the same URL.\n3. Compare: B must NOT see A's data.\n\n## Expected vs Actual\nExpected: 403/404 for another user's object.\nActual: (fill after manual proof)\n\n## Evidence\nRequest/response pairs + screenshot beside each step.\n\n## Impact\n(fill: whose data, how much, how easy)"};
 
-const WEAPONS=[["Core mapper","Headers, cookies, CORS, exposed files, IDOR candidates"],["Crawler + JS + IDOR","BFS, robots/sitemap, JS endpoints, two-account BOLA proof"],["Auth lab","Session, logout replay, reset/OTP map, JWT decode"],["CSRF + XSS","Token/SameSite verdicts, safe-marker reflection, DOM sinks"],
-["API + GraphQL","OpenAPI map, introspection, mass-assignment candidates"],["JS secrets","Key patterns in own bundles, redacted"],
-["Subdomain map","Cert transparency + DNS surface"],["CVE matcher","Fingerprint → known CVE classes"],["Payment doors","Checkout + callback trust checklist"],
-["Rate-limit lab","OTP policy, light — no brute force"],["Upload surface","File-type and storage map"],["SSRF surface","URL-fetch parameter inventory"],
-["Access matrix","Role × endpoint from two accounts"],["APK intake","Manifest, exported parts, deep links"],["APK audit","Secrets + network security config"],
-["Report forge","Five-part PoC + CVSS helper"],["Hunt memory","Never test the same door twice"],["AI brain","Priorities + blind-spot questions"],
-["Diff hunts","What changed since last scan"],["Web3 doors","Contract intake + source map"],["Authority map","Who can mint / pause / withdraw"],
-["Race lab","Safe concurrency on own lab"],["Cache surface","CDN poisoning checks"],["Email security","SPF / DKIM / DMARC"],
-["TLS audit","Versions, expiry, weak ciphers"],["Dependency risk","JS library versions → known vulns"],["Submission pack","Full report PDF, ready to file"],
-["Hunter OS","Dashboard, history, daily brief"]];
+const WEAPONS=[["Core mapper","Headers, cookies, CORS, exposed files, IDOR candidates"],["Crawler + JS + IDOR","BFS, robots/sitemap, JS endpoints, two-account BOLA proof"],["Auth lab","Session, logout replay, reset/OTP map, JWT decode"],["CSRF + XSS","Token/SameSite verdicts, safe-marker reflection, DOM sinks"],["API + GraphQL","OpenAPI map, introspection, mass-assignment candidates"],["JS secrets","Redacted key candidates, entropy + placeholder guards"],["CVE matcher","Fingerprint → POSSIBLE CVE, backport honesty"],["Payment doors","Amount/status/callback trust + webhook lab"],["APK intake","AXML manifest, exported, deeplinks, NSC, signing"],["Report forge","Five-part PoC, CVSS 3.1, quality gate"],["Subdomain map","Cert transparency + DNS surface"],["Rate-limit lab","OTP policy, light — no brute force"],["Upload surface","File-type and storage map"],["SSRF surface","URL-fetch parameter inventory"],["Access matrix","Role × endpoint from two accounts"],["Hunt memory","Never test the same door twice"],["AI brain","Priorities + blind-spot questions"],["Diff hunts","What changed since last scan"],["Web3 doors","Contract intake + source map"],["Authority map","Who can mint / pause / withdraw"],["Race lab","Safe concurrency on own lab"],["Cache surface","CDN poisoning checks"],["Email security","SPF / DKIM / DMARC"],["TLS audit","Versions, expiry, weak ciphers"],["Dependency risk","JS library versions → known vulns"],["Submission pack","Full report PDF, ready to file"],["Hunter OS","Dashboard, history, daily brief"]];
 
 function counts(){const c={};SEV.forEach(s=>c[s]=0);(R.findings||[]).forEach(f=>c[f.severity]=(c[f.severity]||0)+1);return c}
 function gaugeSVG(score){
@@ -554,8 +563,8 @@ function renderDetail(){
   <div class="act"><b style="color:var(--red)">ACTUAL / IMPACT</b>${esc(act)}</div>`;
  $("traffic").innerHTML=trafficFor(f);
 }
-$("weapons").innerHTML=WEAPONS.map((w,i)=>`<div class="weapon reveal ${i<5?"done":i===5?"next":""}">
- <div class="day">DAY ${String(i+1).padStart(2,"0")}${i<5?" · LIVE":i===5?" · NEXT":""}</div>
+$("weapons").innerHTML=WEAPONS.map((w,i)=>`<div class="weapon reveal ${i<10?"done":i===10?"next":""}">
+ <div class="day">DAY ${String(i+1).padStart(2,"0")}${i<10?" · LIVE":i===10?" · NEXT":""}</div>
  <h4>${w[0]}</h4><p>${w[1]}</p></div>`).join("");
 $("demo").onclick=()=>{
 async function postJSON(path,body){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);return d}
@@ -613,6 +622,24 @@ $("run-api").onclick=async()=>{const out=$("api-out");out.textContent="Mapping A
  +(d.findings.map(f=>`[${f.severity}] ${f.title}`).join("\n")||"none")
  +`\nReproduce:\n`+d.reproduce.map((x,i)=>`${i+1}. ${x}`).join("\n");
  }catch(e){out.textContent="API map failed: "+e.message}};
+
+async function runD678(path,label){const out=$("d678-out");out.textContent=label+" running…";
+ try{const d=await postJSON(path,{url:$("url").value,...authFlags()});
+ out.textContent=label+"\n"+JSON.stringify(d.summary||d,null,1).slice(0,3500)+"\nFindings:\n"+(d.findings||d.candidates||[]).slice(0,20).map(f=>`[${f.severity}] ${f.title||f.type}`).join("\n");
+ }catch(e){out.textContent=label+" failed: "+e.message+" (static hosting = demo; run local engine)"}}
+$("run-secrets").onclick=()=>runD678("/api/js-secrets","Day6 JS secrets (redacted)");
+$("run-cve").onclick=()=>runD678("/api/cve","Day7 CVE POSSIBLE only");
+$("run-payment").onclick=()=>runD678("/api/payment","Day8 Payment doors");
+$("run-apk").onclick=async()=>{const out=$("apk-out"),f=$("apk-file").files[0];if(!f){out.textContent="Choose APK first";return}
+ out.textContent="Analyzing APK locally via engine…";const buf=await f.arrayBuffer();let bin="";const bytes=new Uint8Array(buf);
+ for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ try{const d=await postJSON("/api/apk",{apk_base64:btoa(bin),...authFlags()});
+ out.textContent=`${d.manifest.package} risk ${d.risk_score} ${d.grade} exported ${d.exported.length} deeplinks ${d.deeplinks.length}\n`+d.findings.map(x=>`[${x.severity}] ${x.title}`).join("\n");
+ }catch(e){out.textContent="APK failed: "+e.message}};
+$("run-forge").onclick=async()=>{const out=$("forge-out");const f=R.findings[selIdx]||{};
+ try{const d=await postJSON("/api/report",{finding:{...f,target:R.target,steps:["Open target as account A","Repeat request as account B","Compare response"],expected:"Blocked for B",actual:f.why,evidence:f.evidence,impact:f.why},...authFlags()});
+ out.textContent=`Quality ${d.quality.score}/100 ready:${d.quality.ready}\n\n`+d.markdown.slice(0,4000);
+ }catch(e){out.textContent="Forge failed: "+e.message}};
 render(DEMO,"DEMO DATA · LABELLED SAMPLE");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.08});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
