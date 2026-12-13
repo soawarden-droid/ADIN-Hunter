@@ -188,7 +188,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 <div class="wrap">
 <header class="hero">
  <div>
-  <div class="eyebrow"><span class="dot"></span>Live intelligence · Day 1 of 30</div>
+  <div class="eyebrow"><span class="dot"></span>Live intelligence · Day 2 of 30</div>
   <h1>Paste target.<span class="thin">Map the</span><span class="red">weak doors.</span></h1>
   <p class="lede">One personal system for the whole hunt: <b>map</b> the surface, <b>flag</b> weak points and blind spots, <b>reproduce</b> with exact steps and traffic, then forge a report a triager can verify in two minutes.</p>
   <div class="hero-stats">
@@ -298,6 +298,29 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
   <span class="mono" id="copy-note" style="align-self:center;font-size:12px;color:var(--grn)"></span></div></div>
 </section>
 
+<!-- DAY 2 WEAPON -->
+<section id="day2">
+ <div class="sec-head reveal"><div><div class="eyebrow">06B · Day 2 weapon · LIVE</div><h2>Crawler + JS endpoints + two-account IDOR</h2></div>
+ <p>BFS crawl (robots/sitemap mined, logout/delete never followed), hidden API endpoints pulled from JS bundles, then BOLA proof with your own two accounts — canary marker, traffic, reproduce steps.</p></div>
+ <div class="panel reveal">
+  <div class="btnrow"><button class="smallbtn" id="run-crawl">🕸 Crawl target</button>
+  <span class="mono" id="crawl-note" style="align-self:center;font-size:12px;color:var(--dim)">uses target + authorized/lab toggles above</span></div>
+  <div id="crawl-out" class="mono" style="font-size:12.5px;line-height:1.9;margin-top:14px;white-space:pre-wrap">No crawl yet. Static hosting shows labelled sample in roadmap; real crawl needs local engine.</div>
+ </div>
+ <div class="panel reveal" style="margin-top:16px">
+  <h3 style="margin:0 0 6px">Two-account IDOR hunter</h3>
+  <p style="color:var(--dim);font-size:13px;line-height:1.6">Paste account A's object URLs (one per line), A's and B's session cookies (your own test accounts only — never stored), optional canary marker only A should see.</p>
+  <textarea id="idor-urls" rows="3" style="width:100%;background:#0d1015;color:var(--ink);border:1px solid #262c36;border-radius:10px;padding:12px;font-family:monospace" placeholder="https://target.example/api/orders/123"></textarea>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+   <input id="cookie-a" type="password" placeholder="Cookie A (owner)" style="background:#0d1015;color:var(--ink);border:1px solid #262c36;border-radius:10px;padding:12px">
+   <input id="cookie-b" type="password" placeholder="Cookie B (other user)" style="background:#0d1015;color:var(--ink);border:1px solid #262c36;border-radius:10px;padding:12px">
+  </div>
+  <input id="idor-marker" placeholder="Canary marker (optional, e.g. CANARY-A)" style="width:100%;margin-top:10px;background:#0d1015;color:var(--ink);border:1px solid #262c36;border-radius:10px;padding:12px">
+  <div class="btnrow" style="margin-top:12px"><button class="smallbtn" id="run-idor">⚔ Run IDOR proof</button></div>
+  <div id="idor-out" class="mono" style="font-size:12.5px;line-height:1.9;margin-top:14px;white-space:pre-wrap">Verdicts: CONFIRMED / PROTECTED / INCONCLUSIVE — with traffic + reproduce steps.</div>
+ </div>
+</section>
+
 <!-- ROADMAP -->
 <section id="roadmap">
  <div class="sec-head reveal"><div><div class="eyebrow">07 · Weapons roadmap</div><h2>One big weapon, every day</h2></div>
@@ -342,8 +365,7 @@ const DEMO={target:"https://demo.example",final_url:"https://demo.example/",stat
   "File-upload type checks on profile avatar"],
  report_draft:"# ADIN Hunter report — https://demo.example (SAMPLE)\n\n## Goal\nShow the weak door with proof a triager can repeat.\n\n## Tools\nBrowser + proxy (traffic capture), two own test accounts.\n\n## Steps\n1. Log in as account A. Open /api/users/123 — note the data.\n2. Log in as account B. Request the same URL.\n3. Compare: B must NOT see A's data.\n\n## Expected vs Actual\nExpected: 403/404 for another user's object.\nActual: (fill after manual proof)\n\n## Evidence\nRequest/response pairs + screenshot beside each step.\n\n## Impact\n(fill: whose data, how much, how easy)"};
 
-const WEAPONS=[["Core mapper","Headers, cookies, CORS, exposed files, IDOR candidates"],["Crawler","Same-host BFS, sitemap + JS endpoint extraction"],
-["IDOR hunter","Two-account diffing on own lab targets"],["Auth lab","Session flags, logout, reset-flow map"],["CSRF checker","Token presence + SameSite proof"],
+const WEAPONS=[["Core mapper","Headers, cookies, CORS, exposed files, IDOR candidates"],["Crawler + JS + IDOR","BFS, robots/sitemap, JS endpoints, two-account BOLA proof"],["Auth lab","Session flags, logout, reset-flow map"],["CSRF checker","Token presence + SameSite proof"],
 ["XSS surface","Reflected-parameter inventory, safe markers"],["API mapper","OpenAPI / GraphQL where authorized"],["JS secrets","Key patterns in own bundles, redacted"],
 ["Subdomain map","Cert transparency + DNS surface"],["CVE matcher","Fingerprint → known CVE classes"],["Payment doors","Checkout + callback trust checklist"],
 ["Rate-limit lab","OTP policy, light — no brute force"],["Upload surface","File-type and storage map"],["SSRF surface","URL-fetch parameter inventory"],
@@ -506,10 +528,23 @@ function renderDetail(){
   <div class="act"><b style="color:var(--red)">ACTUAL / IMPACT</b>${esc(act)}</div>`;
  $("traffic").innerHTML=trafficFor(f);
 }
-$("weapons").innerHTML=WEAPONS.map((w,i)=>`<div class="weapon reveal ${i===0?"done":i===1?"next":""}">
- <div class="day">DAY ${String(i+1).padStart(2,"0")}${i===0?" · LIVE":i===1?" · NEXT":""}</div>
+$("weapons").innerHTML=WEAPONS.map((w,i)=>`<div class="weapon reveal ${i<2?"done":i===2?"next":""}">
+ <div class="day">DAY ${String(i+1).padStart(2,"0")}${i<2?" · LIVE":i===2?" · NEXT":""}</div>
  <h4>${w[0]}</h4><p>${w[1]}</p></div>`).join("");
-$("demo").onclick=()=>{render(DEMO,"DEMO DATA · LABELLED SAMPLE");
+$("demo").onclick=()=>{
+async function postJSON(path,body){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);return d}
+function authFlags(){return{authorized:document.querySelector("#auth")?.checked??true,lab:document.querySelector("#lab")?.checked??false}}
+$("run-crawl").onclick=async()=>{const out=$("crawl-out");out.textContent="Crawling… BFS, robots, sitemap, JS bundles.";
+ try{const d=await postJSON("/api/crawl",{url:$("url").value,...authFlags()});
+ out.textContent=`Pages ${d.pages_crawled} · links ${d.links_found} · forms ${d.forms.length} · JS fetched ${d.js_fetched}\nJS endpoints (${d.js_endpoints.length}):\n`+d.js_endpoints.slice(0,30).map(e=>`${e.method} ${e.url}${e.templated?"  [templated]":""}  ${(e.tags||[]).join(",")}`).join("\n")+`\nIDOR candidates:\n`+(d.idor_candidates.join("\n")||"none")+`\nRobots paths: ${d.robots_paths.join(", ")||"none"}`;
+ if(d.idor_candidates.length)$("idor-urls").value=d.idor_candidates.join("\n");
+ }catch(e){out.textContent="Crawl failed: "+e.message+" (static hosting = demo only; run local engine)"}};
+$("run-idor").onclick=async()=>{const out=$("idor-out");out.textContent="Testing A vs B vs anonymous (GET only)…";
+ try{const urls=$("idor-urls").value.split("\n").map(x=>x.trim()).filter(Boolean);
+ const d=await postJSON("/api/idor",{urls,cookie_a:$("cookie-a").value,cookie_b:$("cookie-b").value,marker:$("idor-marker").value,...authFlags()});
+ out.textContent=`Tested ${d.tested} · CONFIRMED ${d.confirmed} · PROTECTED ${d.protected}\n`+d.results.map(r=>`\n${r.verdict} — ${r.url}\n${r.why||r.error||""}\nTraffic:\n`+(r.traffic||[]).map(t=>` ${t.step}. [${t.account}] ${t.request} → ${t.response}`).join("\n")+`\nReproduce:\n`+(r.reproduce||[]).map((x,i)=>` ${i+1}. ${x}`).join("\n")+`\nExpected: ${r.expected||""}\nActual: ${r.actual||""}`).join("\n");
+ }catch(e){out.textContent="IDOR failed: "+e.message}};
+render(DEMO,"DEMO DATA · LABELLED SAMPLE");
  $("status").textContent="Demo hunt — sample data, not a real scan. Tick authorized and press HUNT for the real engine."};
 $("hunt").onclick=async()=>{
  if(!$("auth").checked){$("status").textContent="⚠ Tick authorized first. Only targets you own or may test — that is the law of this system.";return}
