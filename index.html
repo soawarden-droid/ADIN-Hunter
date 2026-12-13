@@ -188,12 +188,12 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 <div class="wrap">
 <header class="hero">
  <div>
-  <div class="eyebrow"><span class="dot"></span>Live intelligence · Day 2 of 30</div>
+  <div class="eyebrow"><span class="dot"></span>Live intelligence · Day 5 of 30</div>
   <h1>Paste target.<span class="thin">Map the</span><span class="red">weak doors.</span></h1>
   <p class="lede">One personal system for the whole hunt: <b>map</b> the surface, <b>flag</b> weak points and blind spots, <b>reproduce</b> with exact steps and traffic, then forge a report a triager can verify in two minutes.</p>
   <div class="hero-stats">
    <div class="hstat"><div class="n">30<em> days</em></div><div class="t">Weapons roadmap</div></div>
-   <div class="hstat"><div class="n">23<em>/23</em></div><div class="t">Engine tests</div></div>
+   <div class="hstat"><div class="n">67<em>/67</em></div><div class="t">Engine tests</div></div>
    <div class="hstat"><div class="n">100<em>×</em></div><div class="t">Daily build power</div></div>
   </div>
  </div>
@@ -321,6 +321,32 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
  </div>
 </section>
 
+
+<!-- DAY 3-5 WEAPONS -->
+<section id="day345">
+ <div class="sec-head reveal"><div><div class="eyebrow">06C · Days 3–5 weapons · LIVE</div><h2>Auth lab · CSRF/XSS · API/GraphQL</h2></div>
+ <p>Deep, careful, proof-first. Session/JWT/reset-OTP mapping, token + safe-marker reflection verdicts, OpenAPI + GraphQL schema mapping — every result with traffic and reproduce steps. Own/authorized targets only; no brute force, no payloads, no mutations.</p></div>
+ <div class="panel reveal">
+  <h3 style="margin:0 0 6px">Day 3 — Auth lab</h3>
+  <p style="color:var(--dim);font-size:13px;line-height:1.6">Cookie flags, login/reset/OTP/logout flow map, reset/OTP blind-spot checklist. Paste your OWN JWT to decode it (never forged, never stored).</p>
+  <input id="jwt-in" type="password" placeholder="Your own JWT (optional)" style="width:100%;background:#0d1015;color:var(--ink);border:1px solid #262c36;border-radius:10px;padding:12px">
+  <div class="btnrow" style="margin-top:12px"><button class="smallbtn" id="run-auth">🔐 Run auth audit</button></div>
+  <div id="auth-out" class="mono" style="font-size:12.5px;line-height:1.9;margin-top:14px;white-space:pre-wrap">Lab proof: logout CONFIRMED (old session still worked), JWT alg=none + kid + no-exp + sensitive claim flagged.</div>
+ </div>
+ <div class="panel reveal" style="margin-top:16px">
+  <h3 style="margin:0 0 6px">Day 4 — CSRF + XSS surface</h3>
+  <p style="color:var(--dim);font-size:13px;line-height:1.6">State-changing forms without tokens, SameSite mitigation, harmless-marker reflection context (escaped vs candidate), DOM source→sink scan. No script payloads; PoC never auto-submits.</p>
+  <div class="btnrow"><button class="smallbtn" id="run-csrf">🛡 Run CSRF/XSS audit</button></div>
+  <div id="csrf-out" class="mono" style="font-size:12.5px;line-height:1.9;margin-top:14px;white-space:pre-wrap">Lab proof: /settings/email CANDIDATE, password form PROTECTED?, reflected marker CANDIDATE, escaped page ESCAPED.</div>
+ </div>
+ <div class="panel reveal" style="margin-top:16px">
+  <h3 style="margin:0 0 6px">Day 5 — API + GraphQL mapper</h3>
+  <p style="color:var(--dim);font-size:13px;line-height:1.6">OpenAPI discovery and endpoint/auth/object-ID map, mass-assignment candidate fields, one authorized GraphQL introspection query. No mutations sent.</p>
+  <div class="btnrow"><button class="smallbtn" id="run-api">🧬 Map API + GraphQL</button></div>
+  <div id="api-out" class="mono" style="font-size:12.5px;line-height:1.9;margin-top:14px;white-space:pre-wrap">Lab proof: 2 endpoints, is_admin/role/balance mass-assignment candidates, GraphQL 3 types + deleteAccount mutation mapped.</div>
+ </div>
+</section>
+
 <!-- ROADMAP -->
 <section id="roadmap">
  <div class="sec-head reveal"><div><div class="eyebrow">07 · Weapons roadmap</div><h2>One big weapon, every day</h2></div>
@@ -365,8 +391,8 @@ const DEMO={target:"https://demo.example",final_url:"https://demo.example/",stat
   "File-upload type checks on profile avatar"],
  report_draft:"# ADIN Hunter report — https://demo.example (SAMPLE)\n\n## Goal\nShow the weak door with proof a triager can repeat.\n\n## Tools\nBrowser + proxy (traffic capture), two own test accounts.\n\n## Steps\n1. Log in as account A. Open /api/users/123 — note the data.\n2. Log in as account B. Request the same URL.\n3. Compare: B must NOT see A's data.\n\n## Expected vs Actual\nExpected: 403/404 for another user's object.\nActual: (fill after manual proof)\n\n## Evidence\nRequest/response pairs + screenshot beside each step.\n\n## Impact\n(fill: whose data, how much, how easy)"};
 
-const WEAPONS=[["Core mapper","Headers, cookies, CORS, exposed files, IDOR candidates"],["Crawler + JS + IDOR","BFS, robots/sitemap, JS endpoints, two-account BOLA proof"],["Auth lab","Session flags, logout, reset-flow map"],["CSRF checker","Token presence + SameSite proof"],
-["XSS surface","Reflected-parameter inventory, safe markers"],["API mapper","OpenAPI / GraphQL where authorized"],["JS secrets","Key patterns in own bundles, redacted"],
+const WEAPONS=[["Core mapper","Headers, cookies, CORS, exposed files, IDOR candidates"],["Crawler + JS + IDOR","BFS, robots/sitemap, JS endpoints, two-account BOLA proof"],["Auth lab","Session, logout replay, reset/OTP map, JWT decode"],["CSRF + XSS","Token/SameSite verdicts, safe-marker reflection, DOM sinks"],
+["API + GraphQL","OpenAPI map, introspection, mass-assignment candidates"],["JS secrets","Key patterns in own bundles, redacted"],
 ["Subdomain map","Cert transparency + DNS surface"],["CVE matcher","Fingerprint → known CVE classes"],["Payment doors","Checkout + callback trust checklist"],
 ["Rate-limit lab","OTP policy, light — no brute force"],["Upload surface","File-type and storage map"],["SSRF surface","URL-fetch parameter inventory"],
 ["Access matrix","Role × endpoint from two accounts"],["APK intake","Manifest, exported parts, deep links"],["APK audit","Secrets + network security config"],
@@ -528,8 +554,8 @@ function renderDetail(){
   <div class="act"><b style="color:var(--red)">ACTUAL / IMPACT</b>${esc(act)}</div>`;
  $("traffic").innerHTML=trafficFor(f);
 }
-$("weapons").innerHTML=WEAPONS.map((w,i)=>`<div class="weapon reveal ${i<2?"done":i===2?"next":""}">
- <div class="day">DAY ${String(i+1).padStart(2,"0")}${i<2?" · LIVE":i===2?" · NEXT":""}</div>
+$("weapons").innerHTML=WEAPONS.map((w,i)=>`<div class="weapon reveal ${i<5?"done":i===5?"next":""}">
+ <div class="day">DAY ${String(i+1).padStart(2,"0")}${i<5?" · LIVE":i===5?" · NEXT":""}</div>
  <h4>${w[0]}</h4><p>${w[1]}</p></div>`).join("");
 $("demo").onclick=()=>{
 async function postJSON(path,body){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);return d}
@@ -564,6 +590,29 @@ $("copy-report").onclick=async()=>{await navigator.clipboard.writeText($("report
 $("dl-report").onclick=()=>{const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([$("report-pre").textContent],{type:"text/markdown"}));
  a.download="adin-hunter-report.md";a.click()};
+
+$("run-auth").onclick=async()=>{const out=$("auth-out");out.textContent="Auditing auth surface…";
+ try{const d=await postJSON("/api/auth",{url:$("url").value,jwt:$("jwt-in").value,...authFlags()});
+ out.textContent=`Status ${d.status} · scheme ${d.scheme}\nFlows: `+Object.entries(d.flows).map(([k,v])=>`${k}:${v.length}`).join(" · ")
+ +`\nCookies: `+(d.cookies.map(c=>`${c.name}[HttpOnly:${c.httponly} Secure:${c.secure} SameSite:${c.samesite||"—"}]`).join(", ")||"none set")
+ +`\nFindings:\n`+(d.findings.map(f=>`[${f.severity}] ${f.title}`).join("\n")||"none")
+ +(d.jwt?`\nJWT alg ${d.jwt.alg} risks:\n`+d.jwt.risks.map(r=>`[${r.severity}] ${r.title}`).join("\n"):"")
+ +`\nChecklist:\n`+d.checklist.map(x=>"• "+x).join("\n");
+ }catch(e){out.textContent="Auth audit failed: "+e.message+" (static hosting = demo only; run local engine)"}};
+$("run-csrf").onclick=async()=>{const out=$("csrf-out");out.textContent="Checking forms + reflection…";
+ try{const d=await postJSON("/api/csrf-xss",{url:$("url").value,...authFlags()});
+ out.textContent=`Forms:\n`+(d.forms.map(f=>`${f.verdict} ${f.method} ${f.action} token:${f.has_csrf_token}`).join("\n")||"none")
+ +`\nXSS reflection:\n`+d.xss.map(r=>`${r.verdict} ?${r.param}= ${r.why}`).join("\n")
+ +`\nCSP present:${d.csp_present} unsafe-inline:${d.csp_unsafe_inline}\nFindings:\n`+(d.findings.map(f=>`[${f.severity}] ${f.title}`).join("\n")||"none");
+ }catch(e){out.textContent="CSRF/XSS failed: "+e.message}};
+$("run-api").onclick=async()=>{const out=$("api-out");out.textContent="Mapping API + GraphQL…";
+ try{const d=await postJSON("/api/api-graphql",{url:$("url").value,...authFlags()});
+ out.textContent=`OpenAPI: ${d.openapi_url||"not found"}${d.openapi?` · ${d.openapi.endpoints.length} endpoints`:""}\n`
+ +(d.openapi?d.openapi.endpoints.map(e=>`${e.method} ${e.path} auth:${e.auth} object:${e.object_id}`).join("\n")+"\nMass-assignment candidates: "+(d.openapi.mass_assignment_candidates.map(m=>m.field).join(", ")||"none")+"\n":"")
+ +`GraphQL: ${d.graphql_url||"not found"}${d.graphql?` · ${d.graphql.type_count} types · mutations ${d.graphql.mutations.join(", ")}`:""}\nFindings:\n`
+ +(d.findings.map(f=>`[${f.severity}] ${f.title}`).join("\n")||"none")
+ +`\nReproduce:\n`+d.reproduce.map((x,i)=>`${i+1}. ${x}`).join("\n");
+ }catch(e){out.textContent="API map failed: "+e.message}};
 render(DEMO,"DEMO DATA · LABELLED SAMPLE");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.08});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
