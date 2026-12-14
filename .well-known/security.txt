@@ -1,0 +1,4 @@
+Contact: https://adin-company.netlify.app/en
+Expires: 2027-12-14T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://adin-hunter.vercel.app/.well-known/security.txt
