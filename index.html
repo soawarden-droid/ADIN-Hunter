@@ -229,7 +229,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
   <label class="tog"><input type="checkbox" id="lab"><span class="sw"></span>Authorized lab mode (allow local / private)</label>
  </div>
  <div class="progress" id="prog"><i></i></div>
- <p id="status">Demo hunt loaded below so you can see the full system. Real scans run through the local engine — light, rate-limited, never destructive.</p>
+ <p id="status">Demo hunt loaded below so you can see the full system. Live scans run via /api/scan - tick authorized, then HUNT — light, rate-limited, never destructive.</p>
 </div>
 
 <!-- OVERVIEW -->
@@ -607,7 +607,7 @@ $("run-idor").onclick=async()=>{const out=$("idor-out");out.textContent="Testing
 document.querySelectorAll("[data-d1120]").forEach(b=>b.onclick=async()=>{const out=$("d1120-out");out.textContent=b.textContent+" running (lab)…";
  const samples={"/api/brain":{findings:R.findings},"/api/web3":{source:"contract Lab{function mint(address a,uint n) public {_mint(a,n);}}"},
  "/api/ssrf":{urls:["https://lab.example/fetch?url=http://2852039166/latest/meta-data/"]},
- "/api/upload":{filename:"avatar.php.jpg",content:"<html><script>alert(1)</script>",mime:"image/jpeg"},
+ "/api/upload":{filename:"avatar.php.jpg",content:"<html><scr"+"ipt>alert(1)</scr"+"ipt>",mime:"image/jpeg"},
  "/api/race":{scenario:"coupon",workers:10},
  "/api/business":{flow:{name:"lab",currency:"USD",steps:[{id:"cart",fields:[{name:"qty",type:"number"}]},{id:"pay",requires:["cart"],direct:true,fields:[{name:"amount",client_trusted:true}]}],coupons:[{code:"A",percent:60,stackable:true},{code:"B",percent:60,stackable:true}]}},
  "/api/deeplink":{urls:["labapp://auth?token=SECRET&next=https://evil.example"]},
@@ -682,7 +682,7 @@ $("run-forge").onclick=async()=>{const out=$("forge-out");const f=R.findings[sel
 document.querySelectorAll("[data-d1120]").forEach(b=>b.onclick=async()=>{const out=$("d1120-out");out.textContent=b.textContent+" running (lab)…";
  const samples={"/api/brain":{findings:R.findings},"/api/web3":{source:"contract Lab{function mint(address a,uint n) public {_mint(a,n);}}"},
  "/api/ssrf":{urls:["https://lab.example/fetch?url=http://2852039166/latest/meta-data/"]},
- "/api/upload":{filename:"avatar.php.jpg",content:"<html><script>alert(1)</script>",mime:"image/jpeg"},
+ "/api/upload":{filename:"avatar.php.jpg",content:"<html><scr"+"ipt>alert(1)</scr"+"ipt>",mime:"image/jpeg"},
  "/api/race":{scenario:"coupon",workers:10},
  "/api/business":{flow:{name:"lab",currency:"USD",steps:[{id:"cart",fields:[{name:"qty",type:"number"}]},{id:"pay",requires:["cart"],direct:true,fields:[{name:"amount",client_trusted:true}]}],coupons:[{code:"A",percent:60,stackable:true},{code:"B",percent:60,stackable:true}]}},
  "/api/deeplink":{urls:["labapp://auth?token=SECRET&next=https://evil.example"]},
