@@ -177,7 +177,7 @@ pre.report{background:#080a0e;border:1px solid var(--line);border-radius:14px;pa
 .weapon p{font-size:12px;color:var(--mut);line-height:1.5}
 footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;color:var(--dim);font-size:13px;line-height:1.7}
 .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal{opacity:1;transform:none}@media(max-width:860px){.wrap{padding:0 16px}.hero{padding:36px 0 24px;gap:24px}h1{font-size:42px}.deck{padding:18px}.target{flex:1 1 100%;min-width:0}.huntbtn,.ghostbtn{flex:1 1 100%;padding:16px}.targetrow{gap:8px}.radarbox{margin:0 auto;max-width:100%}section{padding:36px 0 8px}.hero-stats{flex-wrap:wrap}.hstat{padding-right:16px;margin-right:16px}}
 .reveal.in{opacity:1;transform:none}
 </style></head><body>
 <nav><div class="wrap navin">
@@ -591,7 +591,7 @@ function renderDetail(){
 $("weapons").innerHTML=WEAPONS.map((w,i)=>`<div class="weapon reveal ${i<30?"done":""}">
  <div class="day">DAY ${String(i+1).padStart(2,"0")}${" · LIVE"}</div>
  <h4>${w[0]}</h4><p>${w[1]}</p></div>`).join("");
-$("demo").onclick=()=>{
+$("demo").onclick=()=>{render(DEMO,"DEMO DATA - LABELLED SAMPLE");$("status").textContent="Demo hunt - sample data, not a real scan. Tick authorized and press HUNT for live data.";};
 async function postJSON(path,body){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);return d}
 function authFlags(){return{authorized:document.querySelector("#auth")?.checked??true,lab:document.querySelector("#lab")?.checked??false}}
 $("run-crawl").onclick=async()=>{const out=$("crawl-out");out.textContent="Crawling… BFS, robots, sitemap, JS bundles.";
@@ -631,7 +631,7 @@ $("hunt").onclick=async()=>{
   if(!res.ok)throw new Error(data.error||res.status);
   render(data);$("status").textContent=`Hunt done in ${data.seconds}s · ${data.scanned_at} · risk ${data.risk_score}/100 (${data.grade})`;
   $("overview").scrollIntoView({behavior:"smooth"});
- }catch(e){$("status").textContent="Engine not reachable here ("+e.message+"). Run python3 server.py for real scans — demo data stays below."}
+ }catch(e){$("status").textContent="Live engine error ("+e.message+"). Check /api/scan and try again for real scans — demo data stays below."}
  $("hunt").disabled=false;$("prog").style.display="none";
 };
 $("copy-report").onclick=async()=>{await navigator.clipboard.writeText($("report-pre").textContent);$("copy-note").textContent="copied ✓"};
