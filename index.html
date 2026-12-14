@@ -618,7 +618,7 @@ $("run-idor").onclick=async()=>{const out=$("idor-out");out.textContent="Testing
 document.querySelectorAll("[data-d1120]").forEach(b=>b.onclick=async()=>{const out=$("d1120-out");out.textContent=b.textContent+" running (lab)…";
  const samples={"/api/brain":{findings:R.findings},"/api/web3":{source:"contract Lab{function mint(address a,uint n) public {_mint(a,n);}}"},
  "/api/ssrf":{urls:["https://lab.example/fetch?url=http://2852039166/latest/meta-data/"]},
- "/api/upload":{filename:"avatar.php.jpg",content:"<html><script>alert(1)</script>",mime:"image/jpeg"},
+ "/api/upload":{filename:"avatar.php.jpg",content:"<html><script>alert(1)<\/script>",mime:"image/jpeg"},
  "/api/race":{scenario:"coupon",workers:10},
  "/api/business":{flow:{name:"lab",currency:"USD",steps:[{id:"cart",fields:[{name:"qty",type:"number"}]},{id:"pay",requires:["cart"],direct:true,fields:[{name:"amount",client_trusted:true}]}],coupons:[{code:"A",percent:60,stackable:true},{code:"B",percent:60,stackable:true}]}},
  "/api/deeplink":{urls:["labapp://auth?token=SECRET&next=https://evil.example"]},
@@ -694,7 +694,7 @@ $("run-forge").onclick=async()=>{const out=$("forge-out");const f=R.findings[sel
 document.querySelectorAll("[data-d1120]").forEach(b=>b.onclick=async()=>{const out=$("d1120-out");out.textContent=b.textContent+" running (lab)…";
  const samples={"/api/brain":{findings:R.findings},"/api/web3":{source:"contract Lab{function mint(address a,uint n) public {_mint(a,n);}}"},
  "/api/ssrf":{urls:["https://lab.example/fetch?url=http://2852039166/latest/meta-data/"]},
- "/api/upload":{filename:"avatar.php.jpg",content:"<html><script>alert(1)</script>",mime:"image/jpeg"},
+ "/api/upload":{filename:"avatar.php.jpg",content:"<html><script>alert(1)<\/script>",mime:"image/jpeg"},
  "/api/race":{scenario:"coupon",workers:10},
  "/api/business":{flow:{name:"lab",currency:"USD",steps:[{id:"cart",fields:[{name:"qty",type:"number"}]},{id:"pay",requires:["cart"],direct:true,fields:[{name:"amount",client_trusted:true}]}],coupons:[{code:"A",percent:60,stackable:true},{code:"B",percent:60,stackable:true}]}},
  "/api/deeplink":{urls:["labapp://auth?token=SECRET&next=https://evil.example"]},
