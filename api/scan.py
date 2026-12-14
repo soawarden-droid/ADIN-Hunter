@@ -5,7 +5,8 @@ Why this exists: adin-hunter.vercel.app was static-only, so POST /api/scan
 engine. Light, authorized, GET-only checks. Private/metadata hosts blocked.
 No cookies/credentials accepted, no injection, no brute force.
 """
-import ipaddress, json, re, socket, ssl, time, urllib.error, urllib.parse, urllib.request
+import http.client, ipaddress, json, os, re, socket, ssl, time, urllib.error, urllib.parse, urllib.request
+from collections import defaultdict, deque
 from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler
 
@@ -28,7 +29,13 @@ def normalize_url(raw):
     u = urllib.parse.urlparse(raw)
     if u.scheme not in ("http", "https") or not u.hostname:
         raise ValueError("Target must be an http(s) URL.")
-    return urllib.parse.urlunparse((u.scheme, u.netloc, u.path or "/", "", u.query, ""))
+    if u.username or u.password:
+        raise ValueError("URL credentials are blocked.")
+    try: port = u.port
+    except ValueError: raise ValueError("Bad port.")
+    if port and port != (443 if u.scheme == "https" else 80):
+        raise ValueError("Only standard ports 80/443 are allowed on the live engine.")
+    return urllib.parse.urlunparse((u.scheme, u.hostname, u.path or "/", "", u.query, ""))
 
 def is_private_host(host):
     if not host:
@@ -70,16 +77,47 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self._t: self.title += data.strip()
 
-def fetch(url, timeout=8):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*"})
-    ctx = ssl.create_default_context()
+class _SafeRedirect(urllib.request.HTTPRedirectHandler):
+    """Validate every redirect hop BEFORE following it (SSRF guard)."""
+    max_redirections = 5
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        normalize_url(newurl)  # scheme/port/credentials
+        host = urllib.parse.urlparse(newurl).hostname
+        if is_private_host(host):
+            raise ValueError("Redirect to private host blocked.")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+def _read_body(r):
     try:
-        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
-            return r.status, dict(r.headers), r.headers.get_all("Set-Cookie") or [], \
-                   r.read(MAX_BYTES).decode("utf-8", "replace"), r.geturl()
+        return r.read(MAX_BYTES).decode("utf-8", "replace")
+    except http.client.IncompleteRead as e:
+        return (e.partial or b"").decode("utf-8", "replace")  # partial beats crash
+
+def fetch(url, timeout=8, _retry=True):
+    normalize_url(url)
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*"})
+    opener = urllib.request.build_opener(_SafeRedirect, urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+    try:
+        with opener.open(req, timeout=timeout) as r:
+            return r.status, dict(r.headers), r.headers.get_all("Set-Cookie") or [], _read_body(r), r.geturl()
     except urllib.error.HTTPError as e:
-        body = e.read(MAX_BYTES).decode("utf-8", "replace") if e.fp else ""
+        body = _read_body(e) if e.fp else ""
         return e.code, dict(e.headers or {}), (e.headers.get_all("Set-Cookie") if e.headers else []) or [], body, url
+    except (TimeoutError, socket.timeout, ssl.SSLError, ConnectionError, http.client.HTTPException, urllib.error.URLError):
+        if _retry:
+            time.sleep(0.6)
+            return fetch(url, timeout=timeout, _retry=False)
+        raise
+
+# Per-IP rate limit (in-memory; serverless instances are ephemeral, so this
+# blunts abuse per warm instance — honest limit, not a global guarantee).
+_HITS = defaultdict(deque)
+RATE_MAX, RATE_WINDOW, BODY_CAP = 12, 600, 8192
+def rate_ok(ip, now=None):
+    now = now or time.time(); q = _HITS[ip]
+    while q and q[0] <= now - RATE_WINDOW: q.popleft()
+    if len(q) >= RATE_MAX: return False
+    q.append(now); return True
 
 def finding(sev, cat, title, why, fix, evidence=""):
     return {"severity": sev, "category": cat, "title": title, "why": why, "fix": fix, "evidence": evidence}
@@ -213,7 +251,20 @@ class handler(BaseHTTPRequestHandler):
         self._send(200, {"ok": True, "engine": "adin-hunter-live", "endpoint": "POST /api/scan"})
     def do_POST(self):
         try:
-            payload = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+            token = os.environ.get("HUNTER_TOKEN", "")
+            if token and self.headers.get("X-Hunter-Token", "") != token:
+                return self._send(401, {"error": "Hunter token required."})
+            origin = self.headers.get("Origin", "")
+            if origin and urllib.parse.urlparse(origin).hostname not in ("adin-hunter.vercel.app", "localhost", "127.0.0.1"):
+                return self._send(403, {"error": "Cross-site Hunt calls are blocked."})
+            ip = (self.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+                  or self.client_address[0])
+            if not rate_ok(ip):
+                return self._send(429, {"error": "Too many hunts. Wait a few minutes."})
+            n = int(self.headers.get("Content-Length", 0))
+            if n > BODY_CAP:
+                return self._send(413, {"error": "Request too large."})
+            payload = json.loads(self.rfile.read(n) or b"{}")
             if not payload.get("authorized"):
                 return self._send(400, {"error": "Confirm you own / are authorized to test this target."})
             self._send(200, scan(payload.get("url", "")))

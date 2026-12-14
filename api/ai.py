@@ -15,6 +15,8 @@ class handler(BaseHTTPRequestHandler):
  def do_GET(self): self._send({"ok":True,"engine":"adin-hunter-ai","hint":"POST {question,hunt}"})
  def do_POST(self):
   try:
-   n=int(self.headers.get("Content-Length") or 0); d=json.loads(self.rfile.read(n) or b"{}")
+   n=int(self.headers.get("Content-Length") or 0)
+   if n>65536: return self._send({"ok":False,"error":"too large"},413)
+   d=json.loads(self.rfile.read(n) or b"{}")
    self._send({"ok":True,"answer":answer(d.get("question",""),d.get("hunt") or {}),"context_pack":context_pack(d.get("hunt") or {},d.get("question",""))})
   except Exception as e: self._send({"ok":False,"error":str(e)},400)
