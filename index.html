@@ -188,7 +188,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 <div class="wrap">
 <header class="hero">
  <div>
-  <div class="eyebrow"><span class="dot"></span>Live intelligence · Day 32 · Email/TLS trust hunter LIVE</div>
+  <div class="eyebrow"><span class="dot"></span>Live intelligence · Day 33 · Request-smuggling desync lab</div>
   <h1>Paste target.<span class="thin">Map the</span><span class="red">weak doors.</span></h1>
   <p class="lede">One personal system for the whole hunt: <b>map</b> the surface, <b>flag</b> weak points and blind spots, <b>reproduce</b> with exact steps and traffic, then forge a report a triager can verify in two minutes.</p>
   <div class="hero-stats">
@@ -398,6 +398,9 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 <section id="day32"><div class="sec-head reveal"><div><div class="eyebrow">06H · Day 32 · NEW WEAPON</div><h2>Email &amp; TLS trust hunter</h2></div><p>SPF +all / permerror / 10-lookup limit, DMARC p=none / sp / pct / no-rua, DKIM revoked / t=y / weak keys, MTA-STS downgrade, TLS-RPT blindness, CAA, cert expiry/SAN/weak TLS. Lab proof: vulnerable domain risk 100 CRITICAL, spoof delivered under p=none; fixed domain risk 0, spoof rejected under p=reject, aligned legit mail still delivers. Record fact is not a confirmed spoof — own-mailbox test decides.</p></div>
 <div class="panel reveal"><h3 style="margin:0 0 6px">Day 32 — run lab proof</h3><div class="btnrow"><button class="smallbtn" data-d32="/api/email-tls">✉️ Email/TLS lab</button></div>
 <div id="d32-out" class="mono" style="font-size:12.5px;line-height:1.9;margin-top:14px;white-space:pre-wrap">Lab: +all + p=none risk 100 → spoof delivered · -all + p=reject risk 0 → spoof rejected · legit aligned mail delivers.</div></div></section>
+<section id="day33"><div class="sec-head reveal"><div><div class="eyebrow">06I · Day 33 · NEW WEAPON</div><h2>HTTP request-smuggling / desync lab</h2></div><p>CL.TE / TE.CL / TE.TE obfuscations, conflicting Content-Length, CL.0 bodyless-handler, Expect desync surface, HTTP/2 downgrade H2.CL / H2.TE / CRLF-in-value. Offline model only — Hunter never sends a desync probe, because a probe on a shared connection can poison other users. Lab proof: vulnerable parser pairs leave the canary request as leftover; strict RFC 9112 pair rejects, no desync. Candidate is not a confirmed desync — authorized own-connection timing test decides.</p></div>
+<div class="panel reveal"><h3 style="margin:0 0 6px">Day 33 — run lab proof (PC engine)</h3><div class="btnrow"><button class="smallbtn" data-d33="/api/smuggling">🧨 Smuggling lab</button></div><div id="d33-out" class="mono" style="font-size:12.5px;line-height:1.9;margin-top:14px;white-space:pre-wrap">Local: <code>python3 smuggling_lab.py</code> or press the button on the PC engine (tick authorized first). Live web = mapper + AI explain; deep weapons run on your PC. Hunter never sends a desync probe.</div></div></section>
+
 <!-- ROADMAP -->
 <section id="roadmap">
  <div class="sec-head reveal"><div><div class="eyebrow">07 · Weapons roadmap</div><h2>One big weapon, every day</h2></div>
@@ -407,11 +410,11 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 
 <section id="ai-guide"><div class="sec-head"><div><div class="eyebrow">00 · HOW TO USE + AI CHAT</div><h2>Use Hunter in 1 minute</h2></div><p>Simple words. Authorized targets only.</p></div>
 <div class="panel"><h3>Step by step</h3><ol style="line-height:2"><li>Paste URL of target you are allowed to test.</li><li>Tick <b>authorized</b>.</li><li>Press <b>HUNT</b>. Wait real data (not demo).</li><li>Read risk + findings. Click a finding = reproduce steps + traffic.</li><li>Ask AI below: <b>explain / next test / reproduce / blind spots</b>.</li><li>Press <b>Copy pack for Muse</b>, paste in Muse chat for deep talk.</li></ol>
-<p><b>Features:</b> live mapper (headers/cookies/CORS/exposed/IDOR candidates), risk score, blind spots, report draft, AI chat, context pack. PC engine adds Days 2-32 weapons (crawler, IDOR, auth, API, APK, Web3, WebSocket, Email/TLS trust...). Live = mapper + AI first, honest.</p></div>
+<p><b>Features:</b> live mapper (headers/cookies/CORS/exposed/IDOR candidates), risk score, blind spots, report draft, AI chat, context pack. PC engine adds Days 2-33 weapons (crawler, IDOR, auth, API, APK, Web3, WebSocket, Email/TLS trust, request-smuggling lab...). Live = mapper + AI first, honest.</p></div>
 <div class="panel" style="margin-top:16px"><h3>🤖 Talk to Hunter AI</h3><div id="ai-log" class="mono" style="white-space:pre-wrap;line-height:1.8;max-height:320px;overflow:auto">Hunter AI ready. Run HUNT, then ask me.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><input id="ai-q" placeholder="explain / next test / reproduce / blind spots" style="flex:1;min-width:200px;padding:14px;border-radius:12px"><button class="huntbtn" id="ai-send">ASK AI</button><button class="ghostbtn" id="ai-pack">Copy pack for Muse</button></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="smallbtn ai-chip">explain</button><button class="smallbtn ai-chip">next test</button><button class="smallbtn ai-chip">reproduce</button><button class="smallbtn ai-chip">blind spots</button><button class="smallbtn ai-chip">risk</button></div></div></section>
-<style>@media(max-width:640px){#command .huntbtn,#command input,#ai-send,#ai-pack{width:100%!important}h1{font-size:34px!important}.panel{padding:16px!important}}</style>
+<style>@media(max-width:640px){#command .huntbtn,#command .ghostbtn,#command input,#ai-send,#ai-pack{width:100%!important}h1{font-size:34px!important}.panel{padding:16px!important}.wrap{padding:0 14px}.deck{padding:16px}.target{min-width:0;width:100%}.hero-stats{flex-wrap:wrap}}</style>
 <footer><div class="foot">
  <div><b style="color:var(--ink);font-family:Archivo">ADIN HUNTER</b> · personal system<br>Light, safe, authorized checks only. Confirm every candidate manually before reporting.</div>
  <div class="mono" style="font-size:11.5px">ENGINE python3 server.py → 127.0.0.1:8765<br>STATIC HOSTING = DEMO DATA, LABELLED</div>
@@ -449,7 +452,7 @@ const DEMO={target:"https://demo.example",final_url:"https://demo.example/",stat
   "File-upload type checks on profile avatar"],
  report_draft:"# ADIN Hunter report — https://demo.example (SAMPLE)\n\n## Goal\nShow the weak door with proof a triager can repeat.\n\n## Tools\nBrowser + proxy (traffic capture), two own test accounts.\n\n## Steps\n1. Log in as account A. Open /api/users/123 — note the data.\n2. Log in as account B. Request the same URL.\n3. Compare: B must NOT see A's data.\n\n## Expected vs Actual\nExpected: 403/404 for another user's object.\nActual: (fill after manual proof)\n\n## Evidence\nRequest/response pairs + screenshot beside each step.\n\n## Impact\n(fill: whose data, how much, how easy)"};
 
-const WEAPONS=[["Core mapper","Headers, cookies, CORS, exposed files, IDOR candidates"],["Crawler + JS + IDOR","BFS, robots/sitemap, JS endpoints, two-account BOLA proof"],["Auth lab","Session, logout replay, reset/OTP map, JWT decode"],["CSRF + XSS","Token/SameSite verdicts, safe-marker reflection, DOM sinks"],["API + GraphQL","OpenAPI map, introspection, mass-assignment candidates"],["JS secrets","Redacted key candidates, entropy + placeholder guards"],["CVE matcher","Fingerprint → POSSIBLE CVE, backport honesty"],["Payment doors","Amount/status/callback trust + webhook lab"],["APK intake","AXML manifest, exported, deeplinks, NSC, signing"],["Report forge","Five-part PoC, CVSS 3.1, quality gate"],["Subdomain map","CT + DNS + takeover candidates, zero network"],["Hunt memory","Never test same door twice, diff + blind spots"],["AI brain","Deterministic priority, chains, next move"],["Web3 authority","Who can mint/pause/withdraw, centralization score"],["SSRF lab","Obfuscated metadata IPs, canary verdicts"],["Upload lab","Magic/ext/MIME, SVG, zip-slip, serving headers"],["Race lab","Coupon/balance simulator, atomic vs vulnerable"],["Business logic","Skip-step, negative qty, coupon stacking, invariants"],["Mobile deeplink","App Links, assetlinks/AASA, intent redirect, param trust"],["Cloud buckets","S3/GCS/Azure listing + policy, no probing"],["Diff hunts","New/fixed/changed, header regressions"],["OAuth lab","Redirect, state, PKCE, implicit, scopes"],["Cache lab","Poisoning + deception, unkeyed headers"],["Prototype pollution","Merge sinks, __proto__ paths, gadgets"],["SSTI lab","Engine fingerprint, safe arithmetic canary"],["XXE lab","Entities, expansion measured, never resolved"],["Deserialization","Java/PHP/pickle/.NET/Node, never deserialize"],["Supply chain","Typosquat, unpinned, install scripts, SBOM"],["Command center","Dedupe, priority, daily brief"],["PC installer","Zip, start scripts, health check"],["WebSocket hunter","CSWSH, channel IDOR, per-message authz, realtime XSS"],["Email/TLS trust","SPF/DMARC/DKIM, MTA-STS, CAA, cert expiry/SAN"]];
+const WEAPONS=[["Core mapper","Headers, cookies, CORS, exposed files, IDOR candidates"],["Crawler + JS + IDOR","BFS, robots/sitemap, JS endpoints, two-account BOLA proof"],["Auth lab","Session, logout replay, reset/OTP map, JWT decode"],["CSRF + XSS","Token/SameSite verdicts, safe-marker reflection, DOM sinks"],["API + GraphQL","OpenAPI map, introspection, mass-assignment candidates"],["JS secrets","Redacted key candidates, entropy + placeholder guards"],["CVE matcher","Fingerprint → POSSIBLE CVE, backport honesty"],["Payment doors","Amount/status/callback trust + webhook lab"],["APK intake","AXML manifest, exported, deeplinks, NSC, signing"],["Report forge","Five-part PoC, CVSS 3.1, quality gate"],["Subdomain map","CT + DNS + takeover candidates, zero network"],["Hunt memory","Never test same door twice, diff + blind spots"],["AI brain","Deterministic priority, chains, next move"],["Web3 authority","Who can mint/pause/withdraw, centralization score"],["SSRF lab","Obfuscated metadata IPs, canary verdicts"],["Upload lab","Magic/ext/MIME, SVG, zip-slip, serving headers"],["Race lab","Coupon/balance simulator, atomic vs vulnerable"],["Business logic","Skip-step, negative qty, coupon stacking, invariants"],["Mobile deeplink","App Links, assetlinks/AASA, intent redirect, param trust"],["Cloud buckets","S3/GCS/Azure listing + policy, no probing"],["Diff hunts","New/fixed/changed, header regressions"],["OAuth lab","Redirect, state, PKCE, implicit, scopes"],["Cache lab","Poisoning + deception, unkeyed headers"],["Prototype pollution","Merge sinks, __proto__ paths, gadgets"],["SSTI lab","Engine fingerprint, safe arithmetic canary"],["XXE lab","Entities, expansion measured, never resolved"],["Deserialization","Java/PHP/pickle/.NET/Node, never deserialize"],["Supply chain","Typosquat, unpinned, install scripts, SBOM"],["Command center","Dedupe, priority, daily brief"],["PC installer","Zip, start scripts, health check"],["WebSocket hunter","CSWSH, channel IDOR, per-message authz, realtime XSS"],["Email/TLS trust","SPF/DMARC/DKIM, MTA-STS, CAA, cert expiry/SAN"],["Request smuggling","CL.TE/TE.CL/H2 downgrade framing judge, offline only"]];
 
 function counts(){const c={};SEV.forEach(s=>c[s]=0);(R.findings||[]).forEach(f=>c[f.severity]=(c[f.severity]||0)+1);return c}
 function gaugeSVG(score){
@@ -606,7 +609,7 @@ function renderDetail(){
 $("weapons").innerHTML=WEAPONS.map((w,i)=>`<div class="weapon reveal ${i<30?"done":""}">
  <div class="day">DAY ${String(i+1).padStart(2,"0")}${" · LIVE"}</div>
  <h4>${w[0]}</h4><p>${w[1]}</p></div>`).join("");
-$("demo").onclick=()=>{
+$("demo").onclick=()=>{render(DEMO,"DEMO DATA · LABELLED SAMPLE");$("status").textContent="Demo hunt — sample data, not a real scan. Tick authorized and press HUNT for the real engine."};
 async function postJSON(path,body){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);return d}
 function authFlags(){return{authorized:document.querySelector("#auth")?.checked??true,lab:document.querySelector("#lab")?.checked??false}}
 $("run-crawl").onclick=async()=>{const out=$("crawl-out");out.textContent="Crawling… BFS, robots, sitemap, JS bundles.";
@@ -622,7 +625,7 @@ $("run-idor").onclick=async()=>{const out=$("idor-out");out.textContent="Testing
 document.querySelectorAll("[data-d1120]").forEach(b=>b.onclick=async()=>{const out=$("d1120-out");out.textContent=b.textContent+" running (lab)…";
  const samples={"/api/brain":{findings:R.findings},"/api/web3":{source:"contract Lab{function mint(address a,uint n) public {_mint(a,n);}}"},
  "/api/ssrf":{urls:["https://lab.example/fetch?url=http://2852039166/latest/meta-data/"]},
- "/api/upload":{filename:"avatar.php.jpg",content:"<html><script>alert(1)</script>",mime:"image/jpeg"},
+ "/api/upload":{filename:"avatar.php.jpg",content:"<html><script>alert(1)<\/script>",mime:"image/jpeg"},
  "/api/race":{scenario:"coupon",workers:10},
  "/api/business":{flow:{name:"lab",currency:"USD",steps:[{id:"cart",fields:[{name:"qty",type:"number"}]},{id:"pay",requires:["cart"],direct:true,fields:[{name:"amount",client_trusted:true}]}],coupons:[{code:"A",percent:60,stackable:true},{code:"B",percent:60,stackable:true}]}},
  "/api/deeplink":{urls:["labapp://auth?token=SECRET&next=https://evil.example"]},
@@ -634,21 +637,19 @@ document.querySelectorAll("[data-d1120]").forEach(b=>b.onclick=async()=>{const o
  }catch(e){out.textContent=b.textContent+" failed: "+e.message+" (static hosting = demo; run local engine)"}});
 document.querySelectorAll("[data-d2130]").forEach(b=>b.onclick=async()=>{const out=$("d2130-out");out.textContent=b.textContent+" running lab proof…";try{const d=await postJSON(b.dataset.d2130,{...authFlags()});out.textContent=b.textContent+"\n"+JSON.stringify(d.summary||d,null,1).slice(0,4000)}catch(e){out.textContent=b.textContent+" failed: "+e.message+" (static hosting = demo; run local engine / PC installer)"}});
 document.querySelectorAll("[data-d31]").forEach(b=>b.onclick=async()=>{const out=$("d31-out");out.textContent=b.textContent+" running lab proof…";try{const d=await postJSON(b.dataset.d31,{...authFlags()});out.textContent=b.textContent+"\n"+JSON.stringify({verdict:d.verdict,cswsh:d.cswsh,idor:d.idor,expected:d.expected,actual:d.actual},null,1).slice(0,4000)}catch(e){out.textContent=b.textContent+" failed: "+e.message+" (static hosting = demo; run local engine / PC installer)"}});
-render(DEMO,"DEMO DATA · LABELLED SAMPLE");
- $("status").textContent="Demo hunt — sample data, not a real scan. Tick authorized and press HUNT for the real engine."};
 $("hunt").onclick=async()=>{
  if(!$("auth").checked){$("status").textContent="⚠ Tick authorized first. Only targets you own or may test — that is the law of this system.";return}
  $("hunt").disabled=true;$("prog").style.display="block";
  $("status").textContent="Hunting… mapping surface, probing doors, light rate-limited checks.";
  try{
   const res=await fetch("/api/scan",{method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({url:$("url").value,authorized:true,lab:$("lab").checked})});
+   body:JSON.stringify({url:$("url").value.trim(),authorized:true,lab:$("lab").checked})});
   const data=await res.json();
   if(!res.ok)throw new Error(data.error||res.status);
   render(data);$("status").textContent=`Hunt done in ${data.seconds}s · ${data.scanned_at} · risk ${data.risk_score}/100 (${data.grade})`;
   $("overview").scrollIntoView({behavior:"smooth"});
- }catch(e){$("status").textContent="Engine not reachable here ("+e.message+"). Run python3 server.py for real scans — demo data stays below."}
- $("hunt").disabled=false;$("prog").style.display="none";
+ }catch(e){$("status").textContent="⚠ Hunt failed: "+e.message+". Check target URL and authorized tick, then press HUNT again."}
+ finally{$("hunt").disabled=false;$("prog").style.display="none"}
 };
 $("copy-report").onclick=async()=>{await navigator.clipboard.writeText($("report-pre").textContent);$("copy-note").textContent="copied ✓"};
 $("dl-report").onclick=()=>{const a=document.createElement("a");
@@ -698,7 +699,7 @@ $("run-forge").onclick=async()=>{const out=$("forge-out");const f=R.findings[sel
 document.querySelectorAll("[data-d1120]").forEach(b=>b.onclick=async()=>{const out=$("d1120-out");out.textContent=b.textContent+" running (lab)…";
  const samples={"/api/brain":{findings:R.findings},"/api/web3":{source:"contract Lab{function mint(address a,uint n) public {_mint(a,n);}}"},
  "/api/ssrf":{urls:["https://lab.example/fetch?url=http://2852039166/latest/meta-data/"]},
- "/api/upload":{filename:"avatar.php.jpg",content:"<html><script>alert(1)</script>",mime:"image/jpeg"},
+ "/api/upload":{filename:"avatar.php.jpg",content:"<html><script>alert(1)<\/script>",mime:"image/jpeg"},
  "/api/race":{scenario:"coupon",workers:10},
  "/api/business":{flow:{name:"lab",currency:"USD",steps:[{id:"cart",fields:[{name:"qty",type:"number"}]},{id:"pay",requires:["cart"],direct:true,fields:[{name:"amount",client_trusted:true}]}],coupons:[{code:"A",percent:60,stackable:true},{code:"B",percent:60,stackable:true}]}},
  "/api/deeplink":{urls:["labapp://auth?token=SECRET&next=https://evil.example"]},
@@ -713,7 +714,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 <script>
-function hunterAI(q){const fs=[...(R.findings||[])].sort((a,b)=>({critical:5,high:4,medium:3,low:2,info:1}[b.severity]||0)-({critical:5,high:4,medium:3,low:2,info:1}[a.severity]||0)));if(!fs.length)return "No hunt yet. Paste authorized URL, tick authorized, press HUNT.";const t=fs[0],s=q.toLowerCase();
+function hunterAI(q){const fs=[...(R.findings||[])].sort((a,b)=>({critical:5,high:4,medium:3,low:2,info:1}[b.severity]||0)-({critical:5,high:4,medium:3,low:2,info:1}[a.severity]||0));if(!fs.length)return "No hunt yet. Paste authorized URL, tick authorized, press HUNT.";const t=fs[0],s=q.toLowerCase();
 if(s.includes("next")||s.includes("test"))return "Next test: "+t.title+"\nWhy: "+(t.why||"")+"\n1) Own accounts only. 2) Open: "+(t.evidence||R.target)+" 3) Change one thing (ID/role/token). 4) Screenshot expected vs actual. Stop if data not yours.";
 if(s.includes("reproduce")||s.includes("report"))return "Reproduce — "+t.title+"\n1. Open "+(t.evidence||R.target)+"\n2. Capture traffic, redact secrets.\n3. Repeat second own account/logged out.\nExpected: reject/hide. Actual: "+(t.why||"")+"\nImpact: only what you proved.";
 if(s.includes("blind"))return "Blind spots:\n"+(R.blind_spots||[]).map(x=>"- "+x).join("\n");
@@ -723,5 +724,6 @@ function aiAsk(q){const log=document.getElementById("ai-log");log.textContent+="
 document.getElementById("ai-send").onclick=()=>{const q=document.getElementById("ai-q").value.trim()||"explain";aiAsk(q)};
 document.querySelectorAll(".ai-chip").forEach(b=>b.onclick=()=>aiAsk(b.textContent));
 document.getElementById("ai-pack").onclick=async()=>{const pack="ADIN HUNTER CONTEXT PACK\nTarget: "+R.target+"\nRisk: "+R.risk_score+" "+R.grade+"\nFindings:\n"+(R.findings||[]).map(f=>"- ["+f.severity+"] "+f.title+" | "+(f.why||"")+" | "+(f.evidence||"")).join("\n")+"\nBlind spots: "+(R.blind_spots||[]).join("; ")+"\nMuse, explain simple, next test, exact reproduce steps.";await navigator.clipboard.writeText(pack);document.getElementById("ai-log").textContent+="\n\nCopied pack for Muse ✓ Paste it in Muse chat."};
+document.querySelectorAll("[data-d33]").forEach(b=>b.onclick=async()=>{const out=$("d33-out");out.textContent=b.textContent+" running lab proof…";try{const d=await postJSON(b.dataset.d33,{...authFlags(),raw:"POST / HTTP/1.1\r\nHost: lab\r\nContent-Length: 5\r\nTransfer-Encoding: chunked\r\n\r\n0\r\n\r\n"});out.textContent=b.textContent+"\n"+JSON.stringify({verdict:d.verdict,risk:d.risk,findings:(d.findings||[]).map(f=>f.title||f.code||f)},null,1).slice(0,4000)}catch(e){out.textContent=b.textContent+" failed: "+e.message+" (static hosting = demo; run local engine / PC installer)"}});
 document.querySelectorAll("[data-d32]").forEach(b=>b.onclick=async()=>{const out=$("d32-out");out.textContent=b.textContent+" running lab proof…";try{const d=await postJSON(b.dataset.d32,{...authFlags()});out.textContent=b.textContent+"\n"+JSON.stringify({verdict:d.verdict,vulnerable:d.vulnerable,fixed:d.fixed,spoof:d.spoof_to_own_mailbox,expected:d.expected,actual:d.actual},null,1).slice(0,4000)}catch(e){out.textContent=b.textContent+" failed: "+e.message+" (static hosting = demo; run local engine / PC installer)"}});
 </script></body></html>
